@@ -1,42 +1,46 @@
-// Sell Sunscreen to a Vampire — make.fun entry (program/v1, Node 22, stdlib only).
+// Sell Sunscreen to a Vampire — round 2 replacement entry (make.fun)
+// Bounty: u-azazex-sell-sunscreen-to-a-vampire-77171bae
+// Program: Node 22 stdlib-only. Writes ONE line (1-199 chars) to
+// $OUTPUT_DIR/entry.txt (default /output/entry.txt).
 //
-// The program writes exactly one line of text to /output/entry.txt.
-// The line must sell sunscreen to a vampire: both the sunscreen and the
-// vampire unmistakable, funny with a sharp twist on the vampire's problem,
-// convincing enough that the vampire buys by the end of the line, original
-// (no coffin / mirror / garlic jokes), and tight enough to read in one breath.
+// THREE CANDIDATE VARIANTS (substantially different angles, not paraphrases):
 //
-// Three candidate lines, written by hand for this bounty:
-
-// Varian A — the daytime-family angle: the vampire's real tragedy is not
-// the sun itself, it is missing the daytime moments of the people he loves.
-// "Vampire, our sunscreen is the only SPF tested on the undead: one coat and you can finally attend your granddaughter's noon wedding instead of peeking from the basement — buy it today."
-
-// Varian B — the calendar angle: the sun as a bossy scheduler, sunscreen
-// as the thing that gives the vampire his daytime back.
-// "Dear vampire: stop letting the sun dictate your calendar — our sunscreen turns daylight into happy hour, so buy a bottle and finally make brunch."
-
-// Varian C — the survival angle: six centuries of danger, undone by one
-// ordinary sunny Tuesday; sunscreen as the real life insurance.
-// "Vampire, you survived six centuries of stake-wielding hunters — don't let a sunny Tuesday finish the job; our sunscreen keeps you undead, so buy a bottle."
+// Variant A — "the skincare secret": eternal youth is sunscreen, not blood.
+// "The secret of a vampire's ageless skin isn't the blood — it's the sunscreen: one bottle of SPF 50 and you'll still look 25 in the year 3026, so buy it before your next century starts."
 //
-// PILIHAN: Varian A.
-// Alasan: paling nempel tema (sunscreen + vampir eksplisit sejak kata
-// pertama), paling orisinal (sudut keluarga siang hari — bukan lelucon
-// vampir standar), paling berkesan di pandangan pertama (pernikahan cucu
-// di siang bolong adalah taruhan emosional yang langsung terasa), dan
-// paling meyakinkan (alasan membeli yang konkret + ajakan "buy it today").
-// Varian B terlalu ringan dan kurang spesifik; Varian C masih mengandalkan
-// trope pemburu vampir yang sudah sering dipakai.
+// Variant B — "the bureaucracy monster": the DMV only opens at noon.
+// "You survived centuries of stake-wielding mobs, but the DMV only opens at noon — one coat of SPF 100 and this vampire renews his licence in daylight like a normal immortal. Buy the bottle."
+//
+// Variant C — "the beach-holiday boyfriend": romance stakes, not survival.
+// "Your girlfriend booked a beach holiday and you're a vampire — one bottle of SPF 100 lets you hold her hand in the sun without going up in smoke, so buy it and keep the girl."
+//
+// SELECTION CRITERIA (applied in order):
+// 1. On-theme: sunscreen AND vampire unmistakable in the line.
+// 2. Funniest: a sharp twist on the vampire's problem, not a bolted-on pun.
+// 3. Most convincing: by the last word the vampire would actually buy it.
+// 4. Most original: a fresh angle — no coffin, mirror, garlic, hunter, or
+//    generic "don't let the sun..." warning; and no reuse of round 1's
+//    daytime-family / grandchild's-wedding angle.
+// 5. Tightest craft: reads cleanly in a single breath, every word earning
+//    its place.
+//
+// CHOICE: Variant A wins. It is the only one whose twist reframes the
+// vampire's defining trait — eternal youth — as a sunscreen testimonial:
+// the joke IS the sales pitch, so funny and convincing land in the same
+// breath, and "buy it before your next century starts" closes with an
+// urgency even a creature with forever ahead of it can feel. B leans on
+// US-specific DMV knowledge and a stake gag the judge has heard twice;
+// C's "going up in smoke" is vivid, but its sunburn payoff is the field's
+// most common move. A is the sharpest on first read and the most original.
+//
+// The chosen line is the single string below; nothing else is written.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const CHOSEN_LINE =
-  "Vampire, our sunscreen is the only SPF tested on the undead: one coat and you can finally attend your granddaughter's noon wedding instead of peeking from the basement — buy it today.";
+  "The secret of a vampire's ageless skin isn't the blood — it's the sunscreen: one bottle of SPF 50 and you'll still look 25 in the year 3026, so buy it before your next century starts.";
 
-// The grader sandbox provides /output; OUTPUT_DIR exists only so the entry
-// can be verified locally without touching the real /output path.
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), CHOSEN_LINE, "utf8");
